@@ -1,0 +1,19 @@
+/** Kurmaca mağaza: landing.html'in beklediği kategori sayfası, ürün sayfası ve sepet yanıtlarını taklit eder. Görseller çizimdir. */
+(function(){
+  var P=[['Kadın Kar Tanesi Yılbaşı Çorabı','#b9343c','#fff','kar',160,0],['Çocuk Kar Tanesi Yılbaşı Çorabı','#b9343c','#f2c46d','kar',120,0],['Erkek Çam Desenli Yılbaşı Çorabı','#1d6a4b','#f7f1e6','cam',160,0],['Çocuk Çam Desenli Yılbaşı Çorabı','#1d6a4b','#f2c46d','cam',120,0],['Kadın Yıldızlı Gece Yılbaşı Çorabı','#123f57','#f2c46d','yildiz',170,136],['Çocuk Yıldızlı Gece Yılbaşı Çorabı','#123f57','#f7f1e6','yildiz',130,104],['Kadın Kutulu Yılbaşı Çorabı','#f2c46d','#9e2a31','cizgi',240,0],['Erkek Kutulu Yılbaşı Çorabı','#5c2a31','#f2c46d','cizgi',240,0],['Kadın Peluş Ev Çorabı Krem','#ead9bf','#b9343c','duz',220,176],['Kadın Peluş Ev Çorabı Pudra','#dca9a4','#fff','duz',220,0],['Erkek Yün Çorap Antrasit','#3d474c','#c9d3d7','cizgi',280,0],['Kadın Yün Çorap Bordo','#7a2430','#ead9bf','duz',280,224],['Çocuk Polar Patik Mavi','#5f9bb8','#fff','kar',150,0],['Erkek Termal Çorap Lacivert','#1c2f4d','#b9343c','duz',260,0],['Kadın Renkli Çorap 3\'lü Paket','#2f7d76','#f2c46d','cizgi',320,256],['Erkek Klasik Çorap 2\'li Paket','#25292c','#8a979d','duz',210,0]];
+  var S={kar:'<path d="M10 3v14M4 6.5l12 7M16 6.5l-12 7" stroke="A" stroke-width="1.8"/>',cam:'<path d="M10 2l6 9h-4l4 6H4l4-6H4z" fill="A"/>',yildiz:'<path d="M10 3l2 5 5 .4-4 3.300 1.300 5L10 14l-4.300 2.700 1.300-5-4-3.300 5-.4z" fill="A"/>',cizgi:'<path d="M0 6h20M0 14h20" stroke="A" stroke-width="3"/>',duz:''};
+  function img(p,i){
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="scale(2)">'+S[p[3]].replace(/A/g,p[2])+'</pattern></defs><rect width="400" height="500" fill="'+['#efe6d8','#dfe9ea','#f3e3de','#e3e9dd'][i%4]+'"/><ellipse cx="215" cy="432" rx="130" ry="14" fill="#0002"/>';
+    [[-34,-14,.92],[24,8,1]].forEach(function(t,k){s+='<g transform="translate('+t[0]+' '+t[1]+') scale('+t[2]+')" opacity="'+(k?1:.72)+'"><path id="c" d="M130 90h104v196c0 14 6 24 18 32l44 30c26 18 22 70-18 70h-74c-46 0-74-28-74-72z" fill="'+p[1]+'"/><path d="M130 90h104v196c0 14 6 24 18 32l44 30c26 18 22 70-18 70h-74c-46 0-74-28-74-72z" fill="url(#p)"/><path d="M124 76h116v44H124z" fill="'+p[2]+'"/><path d="M286 342l10 6c26 18 22 70-18 70h-16c-10-28 0-56 24-76z" fill="'+p[2]+'"/></g>'});
+    return 'data:image/svg+xml,'+encodeURIComponent(s+'</svg>');
+  }
+  var tl=function(n){return n.toFixed(2).replace('.',',')+' TL'};
+  var liste='<div>'+P.map(function(p,i){return '<div class="ItemOrj"><div class="productImage"><img class="productSliderImage" data-original="'+img(p,i).replace(/'/g,'%27')+'"></div><div class="productName"><a>'+p[0]+'</a></div><a class="detailUrl" href="#urun-'+(i+1)+'"></a>'+(p[5]?'<span class="regularPriceSpan">'+tl(p[4])+'</span>':'')+'<span class="discountPriceSpan">'+tl(p[5]||p[4])+'</span><button class="btnAddToCart" data-productid="'+(i+1)+'" data-variantid="'+(i+1)*10+'"></button></div>'}).join('')+'</div>';
+  function detay(i){var p=P[i-1],b=/Çocuk/.test(p[0])?['5-7','8-10','11-13']:/Erkek/.test(p[0])?['40-42','43-46']:/Peluş/.test(p[0])?['36-40']:['36-38','39-41'];
+    return 'var productDetailModel = '+JSON.stringify({productVariantData:b.map(function(t,k){return {urunID:i*10+k,tanim:t,stokAdedi:i===4&&k===2?0:9,urunAktif:true,sira:k}})})+';';}
+  var asil=window.fetch;
+  window.fetch=function(u){u=String(u);var m=/^#urun-(\d+)/.exec(u),t=m?detay(+m[1]):/^\/yilbasi-urunleri/.test(u)?liste:null;
+    if(t===null) return asil.apply(window,arguments);
+    return new Promise(function(r){setTimeout(function(){r({text:function(){return Promise.resolve(t)}})},m?250:500)});};
+  window.ticimaxApi={cart:{addToCartProducts:function(x,f){setTimeout(function(){f({isError:false})},350)}}};
+})();

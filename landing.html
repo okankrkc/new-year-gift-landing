@@ -1,0 +1,568 @@
+<!-- =====================================================================
+  NEW YEAR GIFT LANDING · YILBAŞI SAYFASI · Ticimax bölümleri
+  ---------------------------------------------------------------------
+  Ticimax sayfa tasarımında 3 adet "HTML / Serbest İçerik" bölümü açın
+  ve aşağıdaki blokları sırayla yapıştırın:
+
+    BÖLÜM 1 → Sayaç şeridi + CSS çizimli hero + kar efekti + ortak stil/script
+    BÖLÜM 2 → "Aynı desen, iki kişi" ikili setler
+    BÖLÜM 3 → "Hediyen kimin için?" filtreleri + yılbaşı koleksiyonu
+
+  Ürünler, fiyatlar, indirimler ve bedenler canlı olarak
+  /yilbasi-urunleri kategorisinden çekilir; kategoriye ürün ekleyip
+  çıkardığınızda sayfa kendiliğinden güncellenir.
+  Sepete ekleme, Ticimax'in kendi sepet altyapısıyla (ticimaxApi.cart) yapılır.
+
+  Ayarlar BÖLÜM 1'in script'indeki BXM_CONFIG içinde.
+====================================================================== -->
+
+
+<!-- ============================ BÖLÜM 1 ============================ -->
+<style>
+  .bxm{--bxm-petrol:#025473;--bxm-night:#0a2e3d;--bxm-deep:#06222e;--bxm-red:#c4373f;--bxm-red-d:#9e2a31;--bxm-green:#1d6a4b;--bxm-cream:#f7f1e6;--bxm-gold:#f2c46d;--bxm-ink:#1d2b33;
+    font-family:Outfit,system-ui,sans-serif;color:var(--bxm-ink);box-sizing:border-box}
+  .bxm *,.bxm *::before,.bxm *::after{box-sizing:border-box}
+  .bxm button{font-family:inherit;cursor:pointer}
+  .bxm-wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  /* ---------- sayaç şeridi ---------- */
+  .bxm-bar{position:relative;z-index:6;background:var(--bxm-deep);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 12px;font-size:14px;letter-spacing:.2px}
+  .bxm-bar__clock{display:flex;gap:6px;align-items:center}
+  .bxm-bar__unit{display:flex;align-items:baseline;gap:3px}
+  .bxm-bar__num{background:#fff;color:var(--bxm-deep);font-weight:700;border-radius:6px;min-width:30px;text-align:center;padding:2px 6px;font-variant-numeric:tabular-nums}
+  .bxm-bar__lbl{font-size:12px;opacity:.85}
+
+  /* ---------- hero (CSS çizim) ---------- */
+  .bxm-hero{position:relative;overflow:hidden;min-height:560px;color:#fff;
+    background:radial-gradient(120% 90% at 70% 0%,#13506a 0%,var(--bxm-night) 55%,var(--bxm-deep) 100%)}
+  .bxm-stars{position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 22%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 82% 26%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 92% 8%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 5% 40%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 38% 38%,#fff6 50%,transparent 51%);
+    animation:bxm-twinkle 4s ease-in-out infinite alternate}
+  @keyframes bxm-twinkle{from{opacity:.55}to{opacity:1}}
+  .bxm-moon{position:absolute;top:22px;right:26%;width:60px;height:60px;border-radius:50%;background:#fbf3dc;box-shadow:0 0 50px 14px #fbf3dc33;
+    -webkit-mask:radial-gradient(circle at 72% 35%,transparent 24px,#000 25px);mask:radial-gradient(circle at 72% 35%,transparent 24px,#000 25px)}
+
+  /* ip + ışıklar */
+  .bxm-line{position:absolute;left:-2%;right:-2%;top:34px;height:120px;pointer-events:none}
+  .bxm-line svg{width:100%;height:100%;display:block}
+  .bxm-socks{position:absolute;left:0;right:0;top:0;height:420px;pointer-events:none}
+  .bxm-sock{position:absolute;transform-origin:50% 0;animation:bxm-sway 3.6s ease-in-out infinite alternate}
+  .bxm-sock:nth-child(2n){animation-duration:4.2s;animation-direction:alternate-reverse}
+  @keyframes bxm-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+  .bxm-pin{position:absolute;left:50%;top:-14px;width:10px;height:22px;margin-left:-5px;background:#d9b27c;border-radius:2px;box-shadow:inset -3px 0 0 #b98e57;z-index:2}
+  /* çorap gövdesi: konç + ayak */
+  .bxm-sk{position:relative;width:var(--w,64px);height:var(--h,130px)}
+  .bxm-sk__cuff{position:absolute;left:0;top:0;width:100%;height:24px;border-radius:6px 6px 2px 2px;background:var(--cuff,#fff);
+    background-image:repeating-linear-gradient(90deg,transparent 0 5px,#0000000d 5px 7px)}
+  .bxm-sk__leg{position:absolute;left:0;top:20px;width:100%;bottom:30px;background:var(--c,#c4373f);background-image:var(--pat,none);background-size:var(--ps,auto)}
+  .bxm-sk__foot{position:absolute;left:0;bottom:0;width:calc(100% + var(--toe,34px));height:44px;background:var(--c,#c4373f);background-image:var(--pat,none);background-size:var(--ps,auto);
+    border-radius:0 30px 26px 22px}
+  .bxm-sk__heel{position:absolute;left:-1px;bottom:0;width:26px;height:26px;border-radius:0 0 0 20px;background:var(--acc,#fff)}
+  .bxm-sk__toe{position:absolute;bottom:0;right:0;width:26px;height:44px;border-radius:0 30px 26px 0;background:var(--acc,#fff)}
+  .bxm-sk--flip{transform:scaleX(-1)}
+
+  .bxm-hills{position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none}
+  .bxm-hills::before,.bxm-hills::after{content:"";position:absolute;bottom:0;border-radius:50% 50% 0 0;background:#eaf3f6}
+  .bxm-hills::before{left:-10%;width:70%;height:90px;background:#dceaef}
+  .bxm-hills::after{right:-12%;width:75%;height:70px}
+  .bxm-tree{position:absolute;bottom:40px;width:0;height:0;border-left:var(--s,34px) solid transparent;border-right:var(--s,34px) solid transparent;border-bottom:calc(var(--s,34px)*2.4) solid #134c3a;z-index:1;filter:drop-shadow(0 6px 0 #0d3a2c)}
+  .bxm-tree::after{content:"";position:absolute;left:-6px;top:calc(var(--s,34px)*2.4);width:12px;height:16px;background:#6d4a33}
+  .bxm-gift{position:absolute;bottom:34px;width:var(--g,70px);height:calc(var(--g,70px)*.8);background:var(--gc,#c4373f);border-radius:4px;z-index:2;
+    background-image:linear-gradient(90deg,transparent 43%,var(--rb,#f2c46d) 43% 57%,transparent 57%)}
+  .bxm-gift::before{content:"";position:absolute;left:-6%;top:-18%;width:112%;height:24%;background:var(--gc,#c4373f);border-radius:3px;filter:brightness(1.12);
+    background-image:linear-gradient(90deg,transparent 43%,var(--rb,#f2c46d) 43% 57%,transparent 57%)}
+  .bxm-gift::after{content:"";position:absolute;left:50%;top:-42%;width:34px;height:18px;margin-left:-17px;border:5px solid var(--rb,#f2c46d);border-radius:50% 50% 0 50%/60% 60% 0 60%;border-bottom:0}
+
+  .bxm-hero__content{position:relative;z-index:5;max-width:1240px;margin:0 auto;padding:250px 20px 130px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .bxm-hero__eyebrow{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--bxm-gold);font-weight:600}
+  .bxm-hero h1{margin:0;font-size:clamp(40px,7vw,84px);line-height:.95;font-weight:800;letter-spacing:-1.5px;color:#fff;text-shadow:0 6px 30px #0006}
+  .bxm-hero p{margin:0;font-size:18px;max-width:520px;color:#e6f0f3}
+  .bxm-hero__ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .bxm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+  .bxm-btn:hover{transform:translateY(-1px)}
+  .bxm-btn--red{background:var(--bxm-red);color:#fff}.bxm-btn--red:hover{background:var(--bxm-red-d);color:#fff}
+  .bxm-hero .bxm-btn--ghost{background:#ffffffe6;color:var(--bxm-petrol);border-color:#fff}.bxm-hero .bxm-btn--ghost:hover{background:#fff;color:var(--bxm-petrol)}
+  .bxm-btn--ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff55}.bxm-btn--ghost:hover{background:#ffffff33;color:#fff}
+  .bxm-btn--petrol{background:var(--bxm-petrol);color:#fff}.bxm-btn--petrol:hover{background:#013f57;color:#fff}
+  .bxm-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* kar */
+  .bxm-snow{position:fixed;inset:0;pointer-events:none;z-index:30}
+
+  /* ---------- ortak bölüm zemini: petrol ekose ---------- */
+  .bxm-plaid{position:relative;color:#fff;background-color:#063a4f;
+    background-image:
+      repeating-linear-gradient(0deg,transparent 0 46px,#ffffff10 46px 52px,transparent 52px 98px,#0000002a 98px 120px),
+      repeating-linear-gradient(90deg,transparent 0 46px,#ffffff10 46px 52px,transparent 52px 98px,#0000002a 98px 120px)}
+  .bxm-sec{padding:64px 0}
+  .bxm-plaid{overflow:hidden}
+  .bxm-plaid .bxm-wrap{position:relative;z-index:1}
+  .bxm-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .bxm-gift-svg{position:absolute;filter:drop-shadow(0 6px 10px #0003)}
+  .bxm-gift-svg svg{display:block;width:100%;height:auto}
+  /* ürün bölümü: açık zemin, ürünler öne çıksın */
+  #bxm-koleksiyon{background-color:#f7f1e6;background-image:repeating-linear-gradient(0deg,transparent 0 46px,#02547308 46px 52px,transparent 52px 98px,#0254730d 98px 120px),repeating-linear-gradient(90deg,transparent 0 46px,#02547308 46px 52px,transparent 52px 98px,#0254730d 98px 120px);color:var(--bxm-ink);padding-top:56px!important}
+  #bxm-koleksiyon .bxm-h2{color:var(--bxm-petrol)}
+  #bxm-koleksiyon .bxm-chip{background:#fff;color:var(--bxm-petrol);border-color:#02547333}
+  #bxm-koleksiyon .bxm-chip:hover{background:#eef5f7}
+  #bxm-koleksiyon .bxm-chip.is-on{background:var(--bxm-petrol);color:#fff;border-color:var(--bxm-petrol)}
+  #bxm-koleksiyon .bxm-card{box-shadow:0 1px 2px #0000000f,0 8px 24px #0254731a}
+  #bxm-koleksiyon .bxm-more .bxm-btn--ghost{background:var(--bxm-petrol);color:#fff;border-color:var(--bxm-petrol)}
+  #bxm-koleksiyon .bxm-empty{color:var(--bxm-ink)}
+  .bxm-h2{margin:0 0 22px;font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.5px;color:#fff}
+  .bxm-h2 small{display:block;font-size:15px;font-weight:400;letter-spacing:0;opacity:.8;margin-top:6px}
+
+  /* ---------- ikili setler ---------- */
+  .bxm-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+  .bxm-set{background:var(--bxm-cream);color:var(--bxm-ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;border:2px solid transparent;transition:border-color .2s}
+  .bxm-set.is-ready{border-color:var(--bxm-green)}
+  .bxm-set__imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+  .bxm-set__imgs a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff}
+  .bxm-set__imgs img{width:100%;height:100%;object-fit:cover;display:block}
+  .bxm-set__plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--bxm-red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 0 0 4px var(--bxm-cream)}
+  .bxm-set__title{margin:0;font-size:20px;font-weight:700}
+  .bxm-set__sub{margin:-8px 0 0;font-size:14px;color:#5b6a71}
+  .bxm-set__price{font-size:15px}.bxm-set__price b{font-size:19px;color:var(--bxm-petrol)}
+  .bxm-pick{display:flex;flex-direction:column;gap:6px}
+  .bxm-pick__lbl{font-size:12px;font-weight:700;letter-spacing:1px;color:#5b6a71;text-transform:uppercase}
+  .bxm-sizes{display:flex;flex-wrap:wrap;gap:6px}
+  .bxm-size{min-width:44px;padding:7px 10px;border-radius:8px;border:1px solid #c9d3d7;background:#fff;color:var(--bxm-ink);font-size:13px;font-weight:600}
+  .bxm-size:hover{border-color:var(--bxm-petrol)}
+  .bxm-size.is-on{background:var(--bxm-petrol);border-color:var(--bxm-petrol);color:#fff}
+  .bxm-size[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  .bxm-skel{height:32px;border-radius:8px;background:linear-gradient(90deg,#e7e2d8,#f3eee5,#e7e2d8);background-size:200% 100%;animation:bxm-sh 1.2s infinite}
+  @keyframes bxm-sh{to{background-position:-200% 0}}
+
+  /* ---------- filtre + ızgara ---------- */
+  .bxm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .bxm-chip{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;display:inline-flex;gap:8px;align-items:center}
+  .bxm-chip span{font-size:12px;opacity:.75}
+  .bxm-chip:hover{background:#ffffff26}
+  .bxm-chip.is-on{background:#fff;color:var(--bxm-petrol);border-color:#fff}
+  .bxm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .bxm-card{background:#fff;color:var(--bxm-ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .bxm-card__img{position:relative;display:block;aspect-ratio:4/5;background:#f2f2f2}
+  .bxm-card__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .bxm-badge{position:absolute;left:10px;top:10px;background:var(--bxm-red);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px}
+  .bxm-badge--set{left:auto;right:10px;background:var(--bxm-green)}
+  .bxm-card__body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .bxm-card__name{font-size:14px;line-height:1.35;color:var(--bxm-ink);text-decoration:none;min-height:38px}
+  .bxm-card__name:hover{color:var(--bxm-petrol)}
+  .bxm-card__price{font-size:15px;font-weight:700;color:var(--bxm-petrol)}
+  .bxm-card__price s{font-weight:400;color:#8a979d;font-size:13px;margin-right:6px}
+  .bxm-card__foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .bxm-card .bxm-btn{padding:10px 16px;font-size:14px;width:100%}
+  .bxm-card .bxm-sizes{display:none}
+  .bxm-card.is-picking .bxm-sizes{display:flex}
+  .bxm-more{display:flex;justify-content:center;margin-top:28px}
+  .bxm-empty{padding:30px;text-align:center;opacity:.85}
+  .bxm-loading{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .bxm-loading div{aspect-ratio:.72;border-radius:14px;background:#ffffff14;animation:bxm-twinkle 1s infinite alternate}
+
+  /* ---------- alt sepet çubuğu ---------- */
+  .bxm-dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:45;background:#fff;color:var(--bxm-ink);border-radius:999px;box-shadow:0 10px 40px #0004;
+    display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;font-size:14px;transition:transform .35s}
+  .bxm-dock.is-on{transform:translate(-50%,0)}
+  .bxm-dock .bxm-btn{padding:10px 18px;font-size:14px}
+
+  @media (max-width:640px){
+    .bxm-hero{min-height:520px}
+    .bxm-hero__content{padding-top:260px}
+    .bxm-sets{grid-template-columns:1fr}
+    .bxm-grid,.bxm-loading{grid-template-columns:repeat(2,1fr);gap:10px}
+    .bxm-card__body{padding:10px}
+    .bxm-bar{font-size:12px;gap:8px}
+    .bxm-bar__num{min-width:26px}
+    .bxm-dock{width:calc(100% - 24px);justify-content:space-between}
+    .bxm-deco{display:none}
+    .bxm-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.bxm-chip{flex:none}
+    .bxm-sock[data-x="31"],.bxm-sock[data-x="69"]{display:none}
+    .bxm-hero__content{padding-bottom:140px}
+  }
+  @media (prefers-reduced-motion:reduce){.bxm-sock,.bxm-stars{animation:none}.bxm-snow{display:none}}
+</style>
+
+<div class="bxm" id="bxm-top">
+  <div class="bxm-bar" id="bxm-bar" aria-live="off">
+    <span>Yeni yıla kalan</span>
+    <span class="bxm-bar__clock">
+      <span class="bxm-bar__unit"><b class="bxm-bar__num" data-k="d">00</b><span class="bxm-bar__lbl">gün</span></span>
+      <span class="bxm-bar__unit"><b class="bxm-bar__num" data-k="h">00</b><span class="bxm-bar__lbl">sa</span></span>
+      <span class="bxm-bar__unit"><b class="bxm-bar__num" data-k="m">00</b><span class="bxm-bar__lbl">dk</span></span>
+      <span class="bxm-bar__unit"><b class="bxm-bar__num" data-k="s">00</b><span class="bxm-bar__lbl">sn</span></span>
+    </span>
+  </div>
+
+  <section class="bxm-hero" aria-label="Yılbaşı hediye sezonu">
+    <div class="bxm-stars"></div>
+    <div class="bxm-moon"></div>
+
+    <!-- ışıklı ip -->
+    <div class="bxm-line" aria-hidden="true">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <path d="M0,20 Q250,110 500,40 T1000,30" fill="none" stroke="#e9dcc4" stroke-width="2.5"/>
+        <g id="bxm-bulbs"></g>
+      </svg>
+    </div>
+
+    <!-- asılı çoraplar (JS ipe yerleştirir) -->
+    <div class="bxm-socks" id="bxm-socks" aria-hidden="true">
+      <div class="bxm-sock" data-x="14"><div class="bxm-pin"></div>
+        <div class="bxm-sk" style="--c:#c4373f;--acc:#fff;--cuff:#fff;--pat:repeating-linear-gradient(0deg,transparent 0 14px,#ffffff 14px 20px)"><div class="bxm-sk__cuff"></div><div class="bxm-sk__leg"></div><div class="bxm-sk__foot"><div class="bxm-sk__heel"></div><div class="bxm-sk__toe"></div></div></div></div>
+      <div class="bxm-sock" data-x="31"><div class="bxm-pin"></div>
+        <div class="bxm-sk bxm-sk--flip" style="--c:#1d6a4b;--acc:#c4373f;--cuff:#c4373f;--w:58px;--h:120px;--pat:radial-gradient(circle,#ffffffcc 2.5px,transparent 3px);--ps:14px 14px"><div class="bxm-sk__cuff"></div><div class="bxm-sk__leg"></div><div class="bxm-sk__foot"><div class="bxm-sk__heel"></div><div class="bxm-sk__toe"></div></div></div></div>
+      <div class="bxm-sock" data-x="50"><div class="bxm-pin"></div>
+        <div class="bxm-sk" style="--c:#f7f1e6;--acc:#025473;--cuff:#025473;--w:66px;--h:138px;--pat:linear-gradient(45deg,transparent 46%,#025473 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#c4373f 46% 54%,transparent 54%);--ps:18px 18px"><div class="bxm-sk__cuff"></div><div class="bxm-sk__leg"></div><div class="bxm-sk__foot"><div class="bxm-sk__heel"></div><div class="bxm-sk__toe"></div></div></div></div>
+      <div class="bxm-sock" data-x="69"><div class="bxm-pin"></div>
+        <div class="bxm-sk bxm-sk--flip" style="--c:#f2c46d;--acc:#9e2a31;--cuff:#fff;--w:56px;--h:116px;--pat:repeating-linear-gradient(90deg,transparent 0 9px,#9e2a3155 9px 12px)"><div class="bxm-sk__cuff"></div><div class="bxm-sk__leg"></div><div class="bxm-sk__foot"><div class="bxm-sk__heel"></div><div class="bxm-sk__toe"></div></div></div></div>
+      <div class="bxm-sock" data-x="86"><div class="bxm-pin"></div>
+        <div class="bxm-sk" style="--c:#025473;--acc:#f7f1e6;--cuff:#f7f1e6;--w:62px;--h:128px;--pat:repeating-linear-gradient(0deg,transparent 0 12px,#c4373f 12px 16px,transparent 16px 20px,#f7f1e6 20px 24px)"><div class="bxm-sk__cuff"></div><div class="bxm-sk__leg"></div><div class="bxm-sk__foot"><div class="bxm-sk__heel"></div><div class="bxm-sk__toe"></div></div></div></div>
+    </div>
+
+    <div class="bxm-hills" aria-hidden="true"></div>
+    <div class="bxm-tree" style="left:6%;--s:30px" aria-hidden="true"></div>
+    <div class="bxm-tree" style="left:12%;--s:22px;bottom:50px" aria-hidden="true"></div>
+    <div class="bxm-tree" style="right:7%;--s:36px;bottom:30px" aria-hidden="true"></div>
+    <div class="bxm-gift" style="right:16%;--g:64px" aria-hidden="true"></div>
+    <div class="bxm-gift" style="right:22%;--g:46px;--gc:#1d6a4b;--rb:#f7f1e6;bottom:32px" aria-hidden="true"></div>
+
+    <div class="bxm-hero__content">
+      <span class="bxm-hero__eyebrow">Yılbaşı hediye sezonu</span>
+      <h1>Sıcacık<br>bir yılbaşı</h1>
+      <p>Sevdiklerinin ayaklarını ısıtacak hediyeler: yılbaşı desenli çoraplar, peluş ev çorapları ve aile ikilileri.</p>
+      <div class="bxm-hero__ctas">
+        <a class="bxm-btn bxm-btn--red" href="#bxm-koleksiyon">Hediyeni seç</a>
+        <a class="bxm-btn bxm-btn--ghost" href="#bxm-ikililer">Aynı desen ikililer</a>
+      </div>
+    </div>
+  </section>
+
+  <canvas class="bxm-snow" id="bxm-snow" aria-hidden="true"></canvas>
+
+  <div class="bxm-dock" id="bxm-dock" role="status">
+    <span id="bxm-dock-txt">Sepete eklendi</span>
+    <a class="bxm-btn bxm-btn--petrol" id="bxm-dock-go" href="/sepetim">Sepete git →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(window.__bxmInit) return; window.__bxmInit = true;
+
+  /* ================= AYARLAR ================= */
+  var BXM_CONFIG = window.BXM_CONFIG = {
+    kategori: '/yilbasi-urunleri',          // ürünlerin çekildiği Ticimax kategorisi
+    sepetUrl: '#sepet',                   // sepet sayfası
+    yeniYil: Date.UTC(new Date().getUTCFullYear(), 11, 31, 21, 0, 0), // sonraki 1 Ocak 00:00 (İstanbul)
+    ilkGosterim: 12,                        // ızgarada ilk açılışta gösterilen ürün
+    kar: true,
+    // "Hediyen kimin için?" filtreleri: ürün adına göre eşleşir
+    filtreler: [
+      { ad: 'Tümü',               kural: function(p){ return true; } },
+      { ad: 'Yılbaşı desenli',    kural: function(p){ return /xmas|yılbaşı|noel|santa|geyik|kar desen|kartopu|kurabiye|baston|penguen|snow/i.test(p.n); } },
+      { ad: 'Kadın',              kural: function(p){ return /^kadın/i.test(p.n); } },
+      { ad: 'Erkek',              kural: function(p){ return /erkek/i.test(p.n); } },
+      { ad: 'Çocuk',              kural: function(p){ return /çocuk|bebek/i.test(p.n); } },
+      { ad: 'Ev çorabı & patik',  kural: function(p){ return /ev çora|patik|peluş|polar|şönil/i.test(p.n); } },
+      { ad: 'Yün & termal',       kural: function(p){ return /yün|angora|termal|lambswool|merino/i.test(p.n); } },
+      { ad: "Kutulu & çoklu",     kural: function(p){ return /2'li|2li|3'lü|3lü|kutulu/i.test(p.n); } },
+      { ad: 'İndirimde',          kural: function(p){ return p.old > p.price; } }
+    ],
+    // "Aynı desen, iki kişi" setleri — ürün ID'leri (Ticimax ürün kart ID)
+    setler: [
+      { baslik: 'Kar tanesi ikilisi', alt: 'Anne & çocuk, aynı kar tanesi', a: 1, aEtiket: 'Kadın', b: 2, bEtiket: 'Çocuk' },
+      { baslik: 'Çam ikilisi',        alt: 'Baba & çocuk, çam desenli',     a: 3, aEtiket: 'Erkek', b: 4, bEtiket: 'Çocuk' },
+      { baslik: 'Yıldız ikilisi',     alt: 'Anne & çocuk, yıldızlı gece',   a: 5, aEtiket: 'Kadın', b: 6, bEtiket: 'Çocuk' },
+      { baslik: 'Kutulu çift',        alt: 'İki kişilik, hediye kutusunda', a: 7, aEtiket: 'Kadın', b: 8, bEtiket: 'Erkek' }
+    ]
+  };
+  /* ============================================ */
+
+  function $(s,r){return (r||document).querySelector(s);}
+  function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function trNum(s){ if(!s) return 0; s=String(s).replace(/[^\d.,]/g,''); return parseFloat(s.replace(/\./g,'').replace(',','.'))||0; }
+  function tl(n){ return n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'; }
+  function onReady(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
+
+  /* ---------- sayaç ---------- */
+  function startClock(){
+    var bar=$('#bxm-bar'); if(!bar) return;
+    var cells={}; bar.querySelectorAll('[data-k]').forEach(function(b){cells[b.dataset.k]=b;});
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var d=Math.max(0,BXM_CONFIG.yeniYil-Date.now());
+      if(d<=0){ bar.innerHTML='<span>Mutlu yıllar! 🎉</span>'; return; }
+      var s=Math.floor(d/1000);
+      cells.d.textContent=pad(Math.floor(s/86400)); cells.h.textContent=pad(Math.floor(s%86400/3600));
+      cells.m.textContent=pad(Math.floor(s%3600/60)); cells.s.textContent=pad(s%60);
+      setTimeout(tick,1000);
+    }
+    tick();
+  }
+
+  /* ---------- ip, ampuller, çorapları ipe yerleştir ---------- */
+  function ropeY(xPct){ // SVG yolu: M0,20 Q250,110 500,40 T1000,30
+    var x=xPct*10, t, y;
+    if(x<=500){ t=x/500; y=(1-t)*(1-t)*20+2*(1-t)*t*110+t*t*40; }
+    else { t=(x-500)/500; y=(1-t)*(1-t)*40+2*(1-t)*t*(-30)+t*t*30; }
+    return y; // 0..120 viewBox birimi
+  }
+  function drawRope(){
+    var g=document.getElementById('bxm-bulbs'), cols=['#f2c46d','#c4373f','#7fd1a8','#f7f1e6','#5fb8e0'];
+    if(g){ var h=''; for(var i=0;i<26;i++){ var xp=2+i*3.85, y=ropeY(xp);
+      h+='<circle cx="'+(xp*10)+'" cy="'+(y+7)+'" r="5" fill="'+cols[i%5]+'"><animate attributeName="opacity" values="1;.35;1" dur="'+(1.4+(i%4)*.35)+'s" repeatCount="indefinite"/></circle>'; }
+      g.innerHTML=h; }
+    var line=$('.bxm-line'), socks=document.querySelectorAll('#bxm-socks .bxm-sock');
+    function place(){ var top=line.offsetTop, H=line.offsetHeight;
+      socks.forEach(function(s){ var xp=+s.dataset.x; s.style.left='calc('+xp+'% - 32px)'; s.style.top=(top+ropeY(xp)/120*H+4)+'px'; }); }
+    place(); window.addEventListener('resize',place);
+  }
+
+  /* ---------- kar ---------- */
+  function startSnow(){
+    var c=document.getElementById('bxm-snow'); if(!c||!BXM_CONFIG.kar) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx=c.getContext('2d'), W,H,flakes=[],N=window.innerWidth<640?45:90;
+    function size(){ W=c.width=window.innerWidth; H=c.height=window.innerHeight; }
+    size(); window.addEventListener('resize',size);
+    for(var i=0;i<N;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.6+.35,d:Math.random()*Math.PI*2});
+    (function loop(){
+      ctx.clearRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,.85)'; ctx.beginPath();
+      flakes.forEach(function(f){ f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.4; if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+        ctx.moveTo(f.x,f.y); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); });
+      ctx.fill(); requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- veri: kategori sayfalarından ürünler ---------- */
+  var productsPromise=null;
+  function parseList(doc){
+    var out=[];
+    doc.querySelectorAll('.ItemOrj').forEach(function(e){
+      var b=e.querySelector('.btnAddToCart'); if(!b) return;
+      var img=e.querySelector('img.productSliderImage, .productImage img');
+      var src=img?(img.getAttribute('data-original')||img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      var nameEl=e.querySelector('.productName a')||e.querySelector('.productName');
+      var priceEl=e.querySelector('.discountPriceSpan');
+      var oldEl=e.querySelector('.regularPriceSpan')||e.querySelector('.productPriceOld')||e.querySelector('del')||e.querySelector('s');
+      var link=e.querySelector('a.detailUrl')||e.querySelector('a.detailLink');
+      var p={ id:+b.dataset.productid, v:+b.dataset.variantid, n:(nameEl?nameEl.textContent:'').trim(),
+        price:trNum(priceEl&&priceEl.textContent), old:trNum(oldEl&&oldEl.textContent),
+        url:link?link.getAttribute('href'):'#', img:src.replace('width=1000','width=600') };
+      if(p.id && p.n) out.push(p);
+    });
+    return out;
+  }
+  function getProducts(){
+    if(productsPromise) return productsPromise;
+    var base=BXM_CONFIG.kategori;
+    function page(n){ return fetch(base+(n>1?'?sayfa='+n:''),{credentials:'same-origin'}).then(function(r){return r.text();})
+      .then(function(h){return new DOMParser().parseFromString(h,'text/html');}); }
+    productsPromise=page(1).then(function(d1){
+      var max=1; d1.querySelectorAll('a[href*="sayfa="]').forEach(function(a){ var m=/sayfa=(\d+)/.exec(a.getAttribute('href')); if(m) max=Math.max(max,+m[1]); });
+      var rest=[]; for(var i=2;i<=Math.min(max,12);i++) rest.push(page(i));
+      return Promise.all(rest).then(function(ds){
+        var all=parseList(d1), seen={};
+        ds.forEach(function(d){ all=all.concat(parseList(d)); });
+        return all.filter(function(p){ if(seen[p.id]) return false; seen[p.id]=1; return true; });
+      });
+    });
+    return productsPromise;
+  }
+
+  /* ---------- beden / varyasyon: ürün sayfasındaki productDetailModel ---------- */
+  var variantCache={};
+  function getVariants(p){
+    if(variantCache[p.id]) return variantCache[p.id];
+    variantCache[p.id]=fetch(p.url,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
+      var i=h.indexOf('productDetailModel'); if(i<0) throw 0;
+      var st=h.indexOf('{',i), d=0, e=st;
+      for(;e<h.length;e++){ var ch=h[e]; if(ch==='{')d++; else if(ch==='}'){ d--; if(!d) break; } }
+      var m=JSON.parse(h.slice(st,e+1));
+      return (m.productVariantData||[]).filter(function(v){return v.urunAktif!==false;})
+        .map(function(v){ return { id:v.urunID, size:v.tanim, stock:v.stokAdedi>0, sira:v.sira||0 }; })
+        .sort(function(a,b){ var x=parseInt(a.size,10), y=parseInt(b.size,10); return (!isNaN(x)&&!isNaN(y)&&x!==y)? x-y : a.sira-b.sira; });
+    }).catch(function(){ return [{ id:p.v, size:'Standart', stock:true }]; });
+    return variantCache[p.id];
+  }
+
+  /* ---------- sepet ---------- */
+  var addedCount=0;
+  function dock(n){
+    addedCount+=n; var d=$('#bxm-dock'); if(!d) return;
+    $('#bxm-dock-txt').textContent=addedCount+' ürün sepete eklendi';
+    $('#bxm-dock-go').setAttribute('href',BXM_CONFIG.sepetUrl);
+    d.classList.add('is-on');
+  }
+  function afterAdd(res,items){
+    try{
+      if(window.cart){ if(window.cart.clearCache) window.cart.clearCache();
+        if(res&&res.cart&&window.cart.get&&window.cart.get.model) window.cart.get.model.cart=res.cart;
+        if(window.cart.add&&window.cart.add.onExecuted) window.cart.add.onExecuted(res, window.cart.add.mapAddedProducts?window.cart.add.mapAddedProducts(items):undefined); }
+      else if(typeof window.refreshSepet==='function') window.refreshSepet();
+    }catch(e){ try{ window.refreshSepet&&window.refreshSepet(); }catch(_){} }
+  }
+  // items: [{UrunId: varyantId, Adet: 1}]
+  function addToCart(items){
+    return new Promise(function(resolve,reject){
+      var api=window.ticimaxApi&&window.ticimaxApi.cart;
+      if(api&&api.addToCartProducts){
+        api.addToCartProducts({CartProducts:items,IsIntegral:false},function(res){
+          if(res&&res.isError){ if(window.TiciNoty) TiciNoty.Show({message:res.errorMessage||'Ürün sepete eklenemedi.',type:'danger'}); reject(res); return; }
+          afterAdd(res,items); dock(items.reduce(function(a,b){return a+(b.Adet||1);},0)); resolve(res);
+        });
+      } else reject(new Error('Ticimax sepet altyapısı bu sayfada bulunamadı'));
+    });
+  }
+  function sizeButtons(box,variants,onPick){
+    box.innerHTML='';
+    variants.forEach(function(v){
+      var b=el('button','bxm-size',esc(v.size)); b.type='button';
+      if(!v.stock){ b.disabled=true; b.title='Tükendi'; }
+      b.addEventListener('click',function(){ box.querySelectorAll('.bxm-size').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on'); onPick(v); });
+      box.appendChild(b);
+    });
+    var inStock=variants.filter(function(v){return v.stock;});
+    if(inStock.length===1){ var only=box.querySelectorAll('.bxm-size')[variants.indexOf(inStock[0])]; only.classList.add('is-on'); onPick(inStock[0]); }
+  }
+
+  /* ---------- BÖLÜM 2: ikili setler ---------- */
+  function renderSets(list){
+    var root=document.getElementById('bxm-sets'); if(!root) return;
+    var byId={}; list.forEach(function(p){byId[p.id]=p;});
+    var sets=BXM_CONFIG.setler.filter(function(s){return byId[s.a]&&byId[s.b];});
+    if(!sets.length){ var sec=document.getElementById('bxm-ikililer'); if(sec) sec.style.display='none'; return; }
+    root.innerHTML='';
+    sets.forEach(function(s){
+      var A=byId[s.a], B=byId[s.b], pick={a:null,b:null};
+      var card=el('article','bxm-set');
+      card.innerHTML=
+        '<div class="bxm-set__imgs"><a href="'+esc(A.url)+'"><img loading="lazy" src="'+esc(A.img)+'" alt="'+esc(A.n)+'"></a>'+
+        '<a href="'+esc(B.url)+'"><img loading="lazy" src="'+esc(B.img)+'" alt="'+esc(B.n)+'"></a><span class="bxm-set__plus">+</span></div>'+
+        '<h3 class="bxm-set__title">'+esc(s.baslik)+'</h3><p class="bxm-set__sub">'+esc(s.alt||'')+'</p>'+
+        '<div class="bxm-set__price">İkisi birlikte <b>'+tl(A.price+B.price)+'</b></div>'+
+        '<div class="bxm-pick"><span class="bxm-pick__lbl">'+esc(s.aEtiket||'1. ürün')+'</span><div class="bxm-sizes" data-k="a"><div class="bxm-skel" style="width:160px"></div></div></div>'+
+        '<div class="bxm-pick"><span class="bxm-pick__lbl">'+esc(s.bEtiket||'2. ürün')+'</span><div class="bxm-sizes" data-k="b"><div class="bxm-skel" style="width:220px"></div></div></div>';
+      var btn=el('button','bxm-btn bxm-btn--red','İkisini birden ekle'); btn.type='button'; btn.disabled=true;
+      card.appendChild(btn); root.appendChild(card);
+      function check(){ var ok=pick.a&&pick.b; btn.disabled=!ok; card.classList.toggle('is-ready',!!ok); btn.textContent=ok?'İkisini birden ekle':'Bedenleri seç'; }
+      check();
+      Promise.all([getVariants(A),getVariants(B)]).then(function(r){
+        sizeButtons(card.querySelector('[data-k="a"]'),r[0],function(v){pick.a=v;check();});
+        sizeButtons(card.querySelector('[data-k="b"]'),r[1],function(v){pick.b=v;check();});
+      });
+      btn.addEventListener('click',function(){
+        if(!pick.a||!pick.b) return; btn.disabled=true; btn.textContent='Ekleniyor…';
+        addToCart([{UrunId:pick.a.id,Adet:1},{UrunId:pick.b.id,Adet:1}])
+          .then(function(){ btn.textContent='Sepete eklendi ✓'; setTimeout(check,2200); })
+          .catch(function(){ btn.textContent='Eklenemedi, tekrar dene'; btn.disabled=false; });
+      });
+    });
+  }
+
+  /* ---------- BÖLÜM 3: filtre + ızgara ---------- */
+  function renderGrid(list){
+    var chips=document.getElementById('bxm-chips'), grid=document.getElementById('bxm-grid'), more=document.getElementById('bxm-more');
+    if(!grid) return;
+    var active=0, shown=BXM_CONFIG.ilkGosterim, filtered=list;
+    var filters=BXM_CONFIG.filtreler.map(function(f){ return {ad:f.ad,kural:f.kural,n:list.filter(f.kural).length}; }).filter(function(f,i){return i===0||f.n>0;});
+    if(chips){
+      chips.innerHTML='';
+      filters.forEach(function(f,i){
+        var b=el('button','bxm-chip'+(i===0?' is-on':''),esc(f.ad)+' <span>'+f.n+'</span>'); b.type='button';
+        b.addEventListener('click',function(){ active=i; shown=BXM_CONFIG.ilkGosterim;
+          chips.querySelectorAll('.bxm-chip').forEach(function(x,j){x.classList.toggle('is-on',j===i);}); draw(); });
+        chips.appendChild(b);
+      });
+    }
+    function card(p){
+      var c=el('article','bxm-card'), disc=p.old>p.price?Math.round((1-p.price/p.old)*100):0, multi=/2'li|2li|3'lü|3lü/i.test(p.n);
+      c.innerHTML='<a class="bxm-card__img" href="'+esc(p.url)+'"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'+
+        (disc?'<span class="bxm-badge">-%'+disc+'</span>':'')+(multi?'<span class="bxm-badge bxm-badge--set">Çoklu paket</span>':'')+'</a>'+
+        '<div class="bxm-card__body"><a class="bxm-card__name" href="'+esc(p.url)+'">'+esc(p.n)+'</a>'+
+        '<div class="bxm-card__price">'+(disc?'<s>'+tl(p.old)+'</s>':'')+tl(p.price)+'</div>'+
+        '<div class="bxm-card__foot"><div class="bxm-sizes"></div></div></div>';
+      var foot=c.querySelector('.bxm-card__foot'), sizes=c.querySelector('.bxm-sizes');
+      var btn=el('button','bxm-btn bxm-btn--petrol','Sepete ekle'); btn.type='button'; foot.appendChild(btn);
+      var picked=null, picking=false;
+      function add(v){ btn.disabled=true; btn.textContent='Ekleniyor…';
+        addToCart([{UrunId:v.id,Adet:1}]).then(function(){ btn.textContent='Eklendi ✓'; setTimeout(function(){btn.disabled=false;btn.textContent='Sepete ekle';},2000); })
+          .catch(function(){ btn.disabled=false; btn.textContent='Tekrar dene'; }); }
+      btn.addEventListener('click',function(){
+        if(picking&&picked){ add(picked); return; }
+        btn.disabled=true; btn.textContent='Bedenler…';
+        getVariants(p).then(function(vs){
+          var inStock=vs.filter(function(v){return v.stock;});
+          if(!inStock.length){ btn.textContent='Tükendi'; return; }
+          if(vs.length===1){ add(inStock[0]); return; }
+          picking=true; c.classList.add('is-picking'); btn.disabled=true; btn.textContent='Beden seç';
+          sizeButtons(sizes,vs,function(v){ picked=v; btn.disabled=false; btn.textContent=v.size+' · Sepete ekle'; });
+        });
+      });
+      return c;
+    }
+    function draw(){
+      filtered=list.filter(filters[active].kural);
+      grid.innerHTML='';
+      if(!filtered.length){ grid.appendChild(el('div','bxm-empty','Bu filtrede ürün yok.')); }
+      filtered.slice(0,shown).forEach(function(p){ grid.appendChild(card(p)); });
+      if(more){ more.style.display=filtered.length>shown?'flex':'none';
+        var mb=more.querySelector('button'); if(mb) mb.textContent='Daha fazla göster ('+(filtered.length-shown)+')'; }
+    }
+    if(more){ var mb=more.querySelector('button'); if(mb) mb.onclick=function(){ shown+=BXM_CONFIG.ilkGosterim; draw(); }; }
+    draw();
+  }
+
+  /* ---------- hediye kutuları ---------- */
+  var GIFTS=[{b:'#c4373f',l:'#d84a52',r:'#f2c46d',p:'dot',pc:'#ffffff55'},{b:'#1d6a4b',l:'#24805b',r:'#f7f1e6',p:'kare',pc:'#ffffff1f'},{b:'#f7f1e6',l:'#ffffff',r:'#c4373f',p:'cizgi',pc:'#c4373f33'},{b:'#f2c46d',l:'#f6d38a',r:'#1d6a4b',p:'yildiz',pc:'#ffffff66'}], giftNo=0;
+  function gift(o){
+    var id='bxmg'+(++giftNo), P={ dot:'width="10" height="10"><circle cx="5" cy="5" r="1.8"', cizgi:'width="10" height="10" patternTransform="rotate(45)"><rect width="4" height="10"', kare:'width="12" height="12"><path d="M0 0h6v6H0zM6 6h6v6H6z"', yildiz:'width="16" height="16"><path d="M8 3l1.4 3.2 3.4.3-2.6 2.2.8 3.3L8 10.3 5 12l.8-3.3-2.6-2.2 3.4-.3z"' };
+    return '<svg viewBox="0 0 100 100"><defs><pattern id="'+id+'" patternUnits="userSpaceOnUse" '+P[o.p]+' fill="'+o.pc+'"/></pattern></defs><rect x="10" y="42" width="80" height="52" rx="3" fill="'+o.b+'"/><rect x="10" y="42" width="80" height="52" rx="3" fill="url(#'+id+')"/><rect x="10" y="44" width="80" height="6" fill="#00000026"/><rect x="5" y="30" width="90" height="15" rx="3" fill="'+o.l+'"/><rect x="44" y="30" width="12" height="64" fill="'+o.r+'"/><path d="M50 31C40 10 16 14 28 28c5 4 15 4 22 3z" fill="'+o.r+'"/><path d="M50 31C60 10 84 14 72 28c-5 4-15 4-22 3z" fill="'+o.r+'"/><circle cx="50" cy="30" r="5.5" fill="'+o.r+'"/></svg>';
+  }
+  function decorate(id,spots){
+    var sec=document.getElementById(id); if(!sec) return; var box=el('div','bxm-deco');
+    spots.forEach(function(s){ var g=el('div','bxm-gift-svg',gift(GIFTS[s.c])); g.style.cssText='top:'+s.t+';width:'+s.w+'px;transform:rotate('+s.r+'deg);'+(s.side==='l'?'left':'right')+':calc(50% - 680px)'; box.appendChild(g); });
+    sec.insertBefore(box,sec.firstChild);
+  }
+
+  onReady(function(){
+    startClock(); drawRope(); startSnow();
+    decorate('bxm-ikililer',[{side:'l',t:'10%',w:90,r:-10,c:0},{side:'r',t:'58%',w:80,r:8,c:3}]);
+    decorate('bxm-koleksiyon',[{side:'r',t:'3%',w:95,r:8,c:0},{side:'l',t:'30%',w:85,r:-8,c:1},{side:'r',t:'58%',w:80,r:6,c:3},{side:'l',t:'84%',w:90,r:-6,c:2}]);
+    var needData=document.getElementById('bxm-sets')||document.getElementById('bxm-grid');
+    if(!needData) return;
+    getProducts().then(function(list){ renderSets(list); renderGrid(list); })
+      .catch(function(){ var g=document.getElementById('bxm-grid');
+        if(g) g.innerHTML='<div class="bxm-empty">Ürünler yüklenemedi. <a href="'+BXM_CONFIG.kategori+'" style="color:#fff;text-decoration:underline">Yılbaşı ürünlerine git</a></div>'; });
+  });
+})();
+</script>
+<!-- ========================== /BÖLÜM 1 ============================ -->
+
+
+<!-- ============================ BÖLÜM 2 ============================ -->
+<section class="bxm bxm-plaid bxm-sec" id="bxm-ikililer">
+  <div class="bxm-wrap">
+    <h2 class="bxm-h2">Aynı desen, iki kişi<small>Bedenleri seç, ikisini tek tıkla sepete ekle.</small></h2>
+    <div class="bxm-sets" id="bxm-sets">
+      <div class="bxm-set"><div class="bxm-skel" style="height:220px"></div><div class="bxm-skel"></div></div>
+      <div class="bxm-set"><div class="bxm-skel" style="height:220px"></div><div class="bxm-skel"></div></div>
+    </div>
+  </div>
+</section>
+<!-- ========================== /BÖLÜM 2 ============================ -->
+
+
+<!-- ============================ BÖLÜM 3 ============================ -->
+<section class="bxm bxm-plaid bxm-sec" id="bxm-koleksiyon" style="padding-top:20px">
+  <div class="bxm-wrap">
+    <h2 class="bxm-h2">Hediyen kimin için?</h2>
+    <div class="bxm-chips" id="bxm-chips"></div>
+    <div class="bxm-grid" id="bxm-grid">
+      <div class="bxm-loading" style="grid-column:1/-1"><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="bxm-more" id="bxm-more" style="display:none"><button type="button" class="bxm-btn bxm-btn--ghost">Daha fazla göster</button></div>
+  </div>
+</section>
+<!-- ========================== /BÖLÜM 3 ============================ -->

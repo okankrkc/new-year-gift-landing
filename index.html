@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year Gift Landing demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap">
+<style>body{margin:0;overflow-x:clip}</style></head><body><main></main>
+<script src="demo-store.js"></script>
+<script>
+/* landing.html, mağaza sayfasına yapıştırılan parçanın kendisidir; burada demo mağazaya yüklenir */
+fetch('landing.html').then(function(r){return r.text()}).then(function(t){document.querySelector('main').appendChild(document.createRange().createContextualFragment(t))});
+</script></body></html>
